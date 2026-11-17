@@ -27,7 +27,8 @@
       "variant-selector",
       "web-popup",
       "vida-blog",
-      "vida-pdp-specs"
+      "vida-pdp-specs",
+      "vida-dealer-locator"
     ]
   },
   {
@@ -83,7 +84,7 @@
     ]
   },
   {
-    "id": "vida-pdp-specs-filter",
+    "id": "vida-dealer-locator-filter",
     "components": []
   }
 ]

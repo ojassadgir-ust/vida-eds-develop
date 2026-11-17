@@ -419,6 +419,22 @@
           }
         },
         {
+          "title": "VIDA Dealer Locator",
+          "id": "vida-dealer-locator",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/franklin/components/block/v1/block",
+                "template": {
+                  "name": "VIDA Dealer Locator",
+                  "model": "vida-dealer-locator",
+                  "filter": "vida-dealer-locator-filter"
+                }
+              }
+            }
+          }
+        },
+        {
           "title": "Vida Footer",
           "id": "vida-footer",
           "plugins": {
@@ -428,22 +444,6 @@
                 "template": {
                   "name": "vida-footer",
                   "model": "vida-footer"
-                }
-              }
-            }
-          }
-        },
-        {
-          "title": "VIDA PDP Specs",
-          "id": "vida-pdp-specs",
-          "plugins": {
-            "xwalk": {
-              "page": {
-                "resourceType": "core/franklin/components/block/v1/block",
-                "template": {
-                  "name": "VIDA PDP Specs",
-                  "model": "vida-pdp-specs",
-                  "filter": "vida-pdp-specs-filter"
                 }
               }
             }

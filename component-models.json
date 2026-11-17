@@ -573,6 +573,90 @@
     ]
   },
   {
+    "id": "vida-dealer-locator",
+    "fields": [
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "heading",
+        "label": "Heading",
+        "value": "Locate us everywhere"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "subheading",
+        "label": "Subheading",
+        "value": "Find our experience centres, authorized dealers and service centres across India."
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "cityApi",
+        "label": "City master API",
+        "value": "/content/dam/vida/config/city-master.json.gzip"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "popularCityApi",
+        "label": "Popular cities API",
+        "value": "/content/vida/language-masters/en/popular-cities.10.json"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "priceSectionTitle",
+        "label": "Price section title",
+        "value": "Effective price in your city"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "priceMasterApi",
+        "label": "Price master API",
+        "value": "/content/dam/vida/config/price-master.json.gzip"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "priceDistributionApiPrefix",
+        "label": "Price distribution API prefix",
+        "value": "/content/vida/in/en/vx2-plus-electric-scooter/jcr:content.detailed-Product-Price"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "modelApi",
+        "label": "Product models API",
+        "value": "/content/vida/in/en/sf-master/jcr:content.vida-commerce.json"
+      },
+      {
+        "component": "select",
+        "name": "modelApiMethod",
+        "label": "Product models API method",
+        "value": "POST",
+        "options": [
+          {
+            "name": "POST",
+            "value": "POST"
+          },
+          {
+            "name": "GET",
+            "value": "GET"
+          }
+        ]
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "cityPlaceholder",
+        "label": "City input placeholder",
+        "value": "Search for your city"
+      }
+    ]
+  },
+  {
     "id": "vida-footer",
     "fields": [
       {
@@ -580,67 +664,6 @@
         "valueType": "string",
         "name": "vida-footer-api-endpoint",
         "label": "Vida Footer API Endpoint"
-      }
-    ]
-  },
-  {
-    "id": "vida-pdp-specs",
-    "fields": [
-      {
-        "component": "text",
-        "valueType": "string",
-        "name": "pageTitle",
-        "label": "Specs component title",
-        "value": "Vida VX2 Plus does it all"
-      },
-      {
-        "component": "text",
-        "valueType": "string",
-        "name": "subtitle",
-        "label": "Specs price subtitle",
-        "value": "Select your location to see the most accurate on-road starting price."
-      },
-      {
-        "component": "text",
-        "valueType": "string",
-        "name": "dealershipTitle",
-        "label": "View dealerships title",
-        "value": "View Dealerships"
-      },
-      {
-        "component": "aem-content",
-        "valueType": "string",
-        "name": "dealershipUrl",
-        "label": "View dealerships link",
-        "value": "#dealerships"
-      },
-      {
-        "component": "text",
-        "valueType": "string",
-        "name": "vx2ContentApi",
-        "label": "Specifications model API",
-        "value": "/content/vida/language-masters/en/vx2-plus-colors-specifications/jcr:content/root/container/container.10.json"
-      },
-      {
-        "component": "text",
-        "valueType": "string",
-        "name": "cityMasterApi",
-        "label": "City API",
-        "value": "/content/dam/vida/config/city-master.json.gzip"
-      },
-      {
-        "component": "text",
-        "valueType": "string",
-        "name": "priceMasterApi",
-        "label": "Price API",
-        "value": "/content/dam/vida/config/price-master.json.gzip"
-      },
-      {
-        "component": "text",
-        "valueType": "string",
-        "name": "detailedPriceApiPrefix",
-        "label": "Price distribution API prefix",
-        "value": "/content/vida/in/en/vx2-plus-electric-scooter/jcr:content.detailed-Product-Price"
       }
     ]
   },

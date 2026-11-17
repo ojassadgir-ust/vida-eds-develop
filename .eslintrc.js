@@ -26,6 +26,7 @@ module.exports = {
       'web-popup': 30,
       'vida-pdp-specs': 20,
       'vida-pdp-variant': 20,
+      'vida-dealer-locator': 10,
     }],
 
     'xwalk/no-orphan-collapsible-fields': 'off',
