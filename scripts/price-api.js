@@ -1,5 +1,5 @@
 /* eslint-disable no-console */
-import CONFIG from './config.js';
+import CONFIG, { DEALER_LOCATOR_CONFIG } from './config.js';
 
 class ApiError extends Error {
   constructor(message, kind, status = null) {
@@ -250,4 +250,176 @@ const getPriceDetails = async (city, model, apiPaths = {}) => {
   return { source: detailed ? 'price-master + detailed-price' : 'price-master', breakdown };
 };
 
-export { ApiError, fetchApi, getPriceDetails };
+const dealerLocatorParseResponse = async (response) => {
+  const bytes = new Uint8Array(await response.arrayBuffer());
+  const isGzip = bytes.length > 1 && bytes[0] === 0x1f && bytes[1] === 0x8b;
+  let payload = bytes;
+  if (isGzip) {
+    if (typeof DecompressionStream === 'undefined') {
+      throw new ApiError('Gzip decompression is unavailable in this browser.', 'config');
+    }
+    const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+    payload = new Uint8Array(await new Response(stream).arrayBuffer());
+  }
+  const raw = new TextDecoder().decode(payload).replace(/^\uFEFF/, '').trim();
+  if (!raw) throw new ApiError('Empty response body.', 'empty', response.status);
+  if (raw.startsWith('<')) {
+    throw new ApiError('Received HTML instead of JSON.', 'html', response.status);
+  }
+  try {
+    return JSON.parse(raw);
+  } catch (error) {
+    throw new ApiError(`Invalid JSON: ${error.message}`, 'parse', response.status);
+  }
+};
+
+const dealerLocatorRequest = async (url, body, method = 'GET') => {
+  const controller = new AbortController();
+  const timeout = setTimeout(
+    () => controller.abort(),
+    DEALER_LOCATOR_CONFIG.API_OPTIONS.timeoutMs,
+  );
+  try {
+    const response = await fetch(url, {
+      method,
+      credentials: DEALER_LOCATOR_CONFIG.API_OPTIONS.credentials,
+      headers: {
+        Accept: 'application/json, */*',
+        ...(body === undefined ? {} : { 'Content-Type': 'application/json' }),
+      },
+      ...(body === undefined ? {} : { body: JSON.stringify(body) }),
+      signal: controller.signal,
+    });
+    if (!response.ok) {
+      throw new ApiError(`HTTP ${response.status}`, 'http', response.status);
+    }
+    return await dealerLocatorParseResponse(response);
+  } catch (error) {
+    if (error instanceof ApiError) throw error;
+    if (error.name === 'AbortError') {
+      throw new ApiError(
+        `Timed out after ${DEALER_LOCATOR_CONFIG.API_OPTIONS.timeoutMs} ms.`,
+        'timeout',
+      );
+    }
+    throw new ApiError(`Network or CORS error: ${error.message}`, 'network');
+  } finally {
+    clearTimeout(timeout);
+  }
+};
+
+const fetchDealerLocatorApi = (url) => dealerLocatorRequest(url);
+const postDealerLocatorApi = (url, body) => dealerLocatorRequest(url, body, 'POST');
+
+const dealerLocatorPriceMasterCache = new Map();
+const dealerLocatorDetailedPriceCache = new Map();
+
+const getDealerLocatorPriceMaster = (url) => {
+  if (!dealerLocatorPriceMasterCache.has(url)) {
+    dealerLocatorPriceMasterCache.set(url, fetchDealerLocatorApi(url).catch((error) => {
+      dealerLocatorPriceMasterCache.delete(url);
+      throw error;
+    }));
+  }
+  return dealerLocatorPriceMasterCache.get(url);
+};
+
+const getDealerLocatorDetailedPrice = (url) => {
+  if (!dealerLocatorDetailedPriceCache.has(url)) {
+    dealerLocatorDetailedPriceCache.set(url, fetchDealerLocatorApi(url).catch((error) => {
+      dealerLocatorDetailedPriceCache.delete(url);
+      throw error;
+    }));
+  }
+  return dealerLocatorDetailedPriceCache.get(url);
+};
+
+const dealerLocatorAmount = (value) => {
+  if (value === null || value === undefined || value === '' || value === '-') return null;
+  const parsed = Number(String(value).replace(/,/g, '').replace(/[^\d.-]/g, ''));
+  return Number.isFinite(parsed) ? parsed : null;
+};
+
+const dealerLocatorFirstAmount = (...values) => {
+  for (let index = 0; index < values.length; index += 1) {
+    const amountValue = dealerLocatorAmount(values[index]);
+    if (amountValue !== null) return amountValue;
+  }
+  return null;
+};
+
+/**
+ * Dealer-locator-only counterpart to getPriceDetails; shared PDP behavior stays unchanged.
+ */
+const getDealerLocatorPriceDetails = async (city, model, apiUrls) => {
+  if (!city || !model || !apiUrls?.priceMasterUrl) return null;
+  const [masterResult, detailedResult] = await Promise.allSettled([
+    getDealerLocatorPriceMaster(apiUrls.priceMasterUrl),
+    apiUrls.detailedPriceUrl
+      ? getDealerLocatorDetailedPrice(apiUrls.detailedPriceUrl)
+      : Promise.resolve(null),
+  ]);
+  if (masterResult.status === 'rejected') throw masterResult.reason;
+  const rows = masterResult.value;
+  if (!Array.isArray(rows)) {
+    throw new ApiError('Price master response is not an array.', 'parse');
+  }
+  const cityId = String(city.id || '').trim().toUpperCase();
+  const masterRow = rows.find((row) => (
+    String(row?.city_state_id || '').trim().toUpperCase() === cityId
+    && String(row?.item_sf_id || '').trim() === String(model.sfId || '').trim()
+    && String(row?.variant_sf_id || '').trim() === String(model.variantSfId || '').trim()
+  )) || null;
+
+  const detailedPayload = detailedResult.status === 'fulfilled' ? detailedResult.value : null;
+  const detailed = Array.isArray(detailedPayload) ? detailedPayload[0] : detailedPayload;
+
+  const masterBreakdown = masterRow ? {
+    effective: dealerLocatorAmount(masterRow.effectivePrice),
+    exShowroom: dealerLocatorAmount(masterRow.exShowRoomPrice),
+    pmDrive: dealerLocatorAmount(masterRow.fame2IncentivePrice),
+    stateSubsidy: dealerLocatorAmount(masterRow.stateSubsidyPrice),
+    discount: dealerLocatorAmount(masterRow.currentDiscounts),
+  } : null;
+
+  const breakdown = {
+    effective: masterBreakdown?.effective ?? null,
+    exShowroom: dealerLocatorFirstAmount(
+      detailed?.ex_showroom_price,
+      detailed?.exShowRoomPrice,
+      detailed?.exShowroomPrice,
+    ) ?? masterBreakdown?.exShowroom ?? null,
+    pmDrive: dealerLocatorFirstAmount(
+      detailed?.pmedrive_subsidy_amount,
+      detailed?.fame_subsidy_amount,
+      detailed?.emps_subsidy_amount,
+      detailed?.govt_subsidy_amount,
+      detailed?.fame2IncentivePrice,
+    ) ?? masterBreakdown?.pmDrive ?? null,
+    stateSubsidy: dealerLocatorFirstAmount(
+      detailed?.state_subsidy_amount,
+      detailed?.state_subsidy,
+      detailed?.stateSubsidyPrice,
+    ) ?? masterBreakdown?.stateSubsidy ?? null,
+    discount: dealerLocatorFirstAmount(
+      detailed?.discount_amount,
+      detailed?.currentDiscounts,
+      detailed?.currentDiscountsPrice,
+    ) ?? masterBreakdown?.discount ?? null,
+  };
+  return {
+    masterRow,
+    detailed,
+    detailedError: detailedResult.status === 'rejected' ? detailedResult.reason : null,
+    breakdown,
+  };
+};
+
+export {
+  ApiError,
+  fetchApi,
+  fetchDealerLocatorApi,
+  getDealerLocatorPriceDetails,
+  getPriceDetails,
+  postDealerLocatorApi,
+};

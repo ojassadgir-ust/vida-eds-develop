@@ -270,6 +270,208 @@
     ]
   },
   {
+    "id": "dealer-locator-city",
+    "fields": [
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "heading",
+        "label": "Heading",
+        "value": "Locate us"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "headingHighlight",
+        "label": "Heading highlighted word (orange)",
+        "value": "everywhere"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "subheading",
+        "label": "Subheading",
+        "value": "Find our experience centres, authorized dealers and service centres across India."
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "cityPlaceholder",
+        "label": "City input placeholder",
+        "value": "Search for your city"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "popularCityLabel",
+        "label": "Popular cities heading",
+        "value": "Explore popular cities"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "defaultCity",
+        "label": "Default city (used when nothing is selected)",
+        "value": "Delhi"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "cityApi",
+        "label": "City master API",
+        "value": "/content/dam/vida/config/city-master.json.gzip"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "popularCityApi",
+        "label": "Popular cities API",
+        "value": "/content/vida/language-masters/en/popular-cities.10.json"
+      }
+    ]
+  },
+  {
+    "id": "dealer-locator-price",
+    "fields": [
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "heading",
+        "label": "Heading ({city} = selected city)",
+        "value": "Pricing & subsidy in {city}"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "subheading",
+        "label": "Subheading",
+        "value": "A quick summary here - the full detail lives on two separate, state-wise pages you can jump to below."
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "priceSectionTitle",
+        "label": "Price section title ({city} = selected city)",
+        "value": "Effective price in {city}"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "modelPrefix",
+        "label": "Model prefix (before model picker)",
+        "value": "VIDA"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "taxableTitle",
+        "label": "Taxable card title",
+        "value": "Taxable effective price"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "taxableLinkLabel",
+        "label": "Taxable card link label",
+        "value": "Full price breakup"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "taxableLinkUrl",
+        "label": "Taxable card link URL"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "subsidyTitle",
+        "label": "Subsidy card title",
+        "value": "Subsidy & offers"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "subsidyLinkLabel",
+        "label": "Subsidy card link label",
+        "value": "EV subsidy details"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "subsidyLinkUrl",
+        "label": "Subsidy card link URL"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "exShowroomLabel",
+        "label": "Ex-showroom row label",
+        "value": "Ex-showroom"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "gstLabel",
+        "label": "GST row label",
+        "value": "GST"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "pmDriveLabel",
+        "label": "PM E-Drive row label",
+        "value": "PM E-Drive"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "stateSubsidyLabel",
+        "label": "State subsidy row label",
+        "value": "State Subsidy"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "offersLabel",
+        "label": "Offers row label",
+        "value": "Offers"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "noteOne",
+        "label": "Note 1 (optional, overrides API notes)"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "noteTwo",
+        "label": "Note 2 (optional, overrides API notes)"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "priceMasterApi",
+        "label": "Price master API",
+        "value": "/content/dam/vida/config/price-master.json.gzip"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "priceDistributionApiPrefix",
+        "label": "Price breakdown API prefix",
+        "value": "/content/vida/in/en/vx2-plus-electric-scooter/jcr:content.detailed-Product-Price"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "vx2ContentApi",
+        "label": "Price notes API",
+        "value": "/content/vida/language-masters/en/vx2-plus-colors-specifications/jcr:content/root/container/container.10.json"
+      }
+    ]
+  },
+  {
     "id": "dirte-k3-banner",
     "fields": [
       {
@@ -609,6 +811,20 @@
         "name": "priceSectionTitle",
         "label": "Price section title",
         "value": "Effective price in your city"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "popularCityLabel",
+        "label": "Popular cities label (desktop)",
+        "value": "popular cities"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "popularCityLabelMobile",
+        "label": "Popular cities label (mobile)",
+        "value": "Search for your city or select from the popular cities below to explore nearby VIDA dealerships."
       },
       {
         "component": "text",

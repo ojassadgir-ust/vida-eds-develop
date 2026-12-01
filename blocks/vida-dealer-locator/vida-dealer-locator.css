@@ -1,3 +1,705 @@
-*{
-    padding: 0;
+.vida-dealer-locator {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 72px 64px 40px;
+  color: #1d1b1b;
+  font-family: brand-font, "PP Neue Montreal", Arial, sans-serif;
+}
+
+.vida-dealer-locator *,
+.vida-dealer-locator *::before,
+.vida-dealer-locator *::after {
+  box-sizing: border-box;
+}
+
+.vida-dealer-locator__intro {
+  margin: 0 auto 44px;
+  text-align: center;
+}
+
+.vida-dealer-locator__heading {
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto 4px;
+  font-family: brand-font, "PP Neue Montreal", Arial, sans-serif;
+  font-size: 48px;
+  font-style: italic;
+  font-weight: 600;
+  line-height: var(--heading-xl-line-height, 1.08);
+  letter-spacing: var(--heading-xl-letter-spacing, -0.03em);
+}
+
+
+.vida-dealer-locator__subheading {
+  margin: 0;
+  font-family: brand-font, "PP Neue Montreal", Arial, sans-serif;
+  font-size: 20px;
+  font-style: italic;
+  font-weight: 400;
+  line-height: var(--body-l-regular-line-height, 1.35);
+  letter-spacing: var(--body-l-regular-letter-spacing, -0.015em);
+}
+
+
+.vida-dealer-locator__city {
+  position: relative;
+  z-index: 5;
+  width: min(695px, 100%);
+  margin: 0 auto 48px;
+}
+
+
+.vida-dealer-locator__input-wrap {
+  position: relative;
+}
+
+
+.vida-dealer-locator__city-input {
+  display: block;
+  width: 100%;
+  height: 56px;
+  padding: 0 46px 0 20px;
+  border: 1px solid #dedede;
+  border-radius: 10px;
+  background: #fff;
+  color: #1d1b1b;
+  font: inherit;
+  font-size: 20px;
+  font-weight: 500;
+  outline: none;
+}
+
+
+.vida-dealer-locator__city-input:focus {
+  border-color: #aaa;
+  box-shadow: 0 0 0 2px rgb(255 83 16 / 10%);
+}
+
+
+.vida-dealer-locator__search-icon {
+  position: absolute;
+  top: 50%;
+  right: 20px;
+  color: #999;
+  font-size: 31px;
+  line-height: 1;
+  pointer-events: none;
+  transform: translateY(-55%);
+}
+
+
+.vida-dealer-locator__suggestions {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  left: 0;
+  z-index: 10;
+  max-height: 320px;
+  margin: 0;
+  padding: 6px;
+  overflow-y: auto;
+  border: 1px solid #e5e5e5;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 10%);
+  list-style: none;
+}
+
+
+.vida-dealer-locator__suggestions[hidden] {
+  display: none;
+}
+
+
+.vida-dealer-locator__suggestion {
+  padding: 12px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 20px;
+}
+
+
+.vida-dealer-locator__suggestion:hover,
+.vida-dealer-locator__suggestion:focus {
+  outline: none;
+  background: #faf5f1;
+  color: #ff5310;
+}
+
+
+.vida-dealer-locator__popular {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin: 0 0 24px;
+}
+
+
+.vida-dealer-locator__popular-label {
+  flex: 0 0 auto;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.vida-dealer-locator__popular-label-mobile {
+  display: none;
+}
+
+
+.vida-dealer-locator__popular-list {
+  display: flex;
+  flex: 1;
+  gap: 8px;
+  min-width: 0;
+  overflow-x: auto;
+  padding: 2px 0 8px;
+  scrollbar-width: none;
+}
+
+
+.vida-dealer-locator__city-chip {
+  flex: 0 0 auto;
+  padding: 12px 26px;
+  border: 1px solid #dedede;
+  border-radius: 999px;
+  background: #fff;
+  color: #454545;
+  cursor: pointer;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+
+.vida-dealer-locator__city-chip:hover,
+.vida-dealer-locator__city-chip.is-active {
+  border-color: #ff5310;
+  background: #fff0eb;
+}
+
+
+.vida-dealer-locator__price {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 130px;
+  padding: 20px 32px;
+  border-radius: 22px;
+  background: #f9f5ee;
+}
+
+
+.vida-dealer-locator__price-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  min-width: 0;
+}
+
+
+.vida-dealer-locator__price-title {
+  margin: 0;
+  color: #555;
+  font-size: 16px;
+  font-style: italic;
+  font-weight: var(--body-m-regular-font-weight, 400);
+  line-height: var(--body-m-regular-line-height, 1.3);
+  letter-spacing: var(--body-m-regular-letter-spacing, 0);
+}
+
+
+.vida-dealer-locator__model-picker {
+  position: relative;
+  max-width: 100%;
+}
+
+.vida-dealer-locator__model-select {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #ff5310;
+  cursor: pointer;
+  font-family: brand-font, "PP Neue Montreal", Arial, sans-serif;
+  font-size: 24px;
+  font-style: italic;
+  font-weight: 600;
+  line-height: var(--heading-s-line-height, 1.2);
+  letter-spacing: var(--heading-s-letter-spacing, -0.02em);
+}
+
+.vida-dealer-locator__model-select::after {
+  flex: 0 0 16px;
+  width: 16px;
+  height: 9px;
+  background: #ff5310;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  content: "";
+}
+
+.vida-dealer-locator__model-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.vida-dealer-locator__model-options {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  z-index: 12;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: max-content;
+  min-width: 100%;
+  max-width: min(320px, calc(100vw - 32px));
+  max-height: 214px;
+  padding: 8px;
+  overflow-y: auto;
+  border: 1px solid #dedede;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 12%);
+}
+
+.vida-dealer-locator__model-options[hidden] {
+  display: none;
+}
+
+.vida-dealer-locator__model-option {
+  flex: 0 0 auto;
+  min-width: 0;
+  min-height: 36px;
+  overflow: hidden;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: #1d1b1b;
+  cursor: pointer;
+  font: inherit;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.25;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.vida-dealer-locator__model-option:hover,
+.vida-dealer-locator__model-option:focus-visible {
+  background: #fbf6f4;
+  color: #ff5310;
+  outline: none;
+}
+
+.vida-dealer-locator__model-option.is-selected {
+  color: #ff5310;
+}
+
+
+.vida-dealer-locator__price-side {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 0 0 auto;
+}
+
+
+.vida-dealer-locator__price-value {
+  font-size: 24px;
+  font-style: italic;
+  font-weight: 600;
+  line-height: var(--heading-s-line-height, 1.2);
+  letter-spacing: var(--heading-s-letter-spacing, -0.02em);
+  white-space: nowrap;
+}
+
+
+.vida-dealer-locator__info-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 2px solid #aaa;
+  border-radius: 50%;
+  background: transparent;
+  color: #888;
+  cursor: pointer;
+  font-family: Georgia, serif;
+  font-size: 23px;
+  font-style: italic;
+  line-height: 1;
+}
+
+
+.vida-dealer-locator__breakdown {
+  position: absolute;
+  top: calc(100% - 1px);
+  right: 0;
+  z-index: 8;
+  width: min(30%, 392px);
+  padding: 16px;
+  border: 0;
+  border-radius: 2px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 16%);
+}
+
+.vida-dealer-locator__breakdown::before {
+  position: absolute;
+  top: -8px;
+  right: 48px;
+  width: 16px;
+  height: 16px;
+  background: #fff;
+  box-shadow: -2px -2px 3px rgb(0 0 0 / 5%);
+  content: "";
+  transform: rotate(45deg);
+}
+
+
+.vida-dealer-locator__breakdown[hidden] {
+  display: none;
+}
+
+
+.vida-dealer-locator__breakdown-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #d6d6d6;
+}
+
+
+.vida-dealer-locator__breakdown-header h3 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+
+.vida-dealer-locator__close {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #333;
+  cursor: pointer;
+  font-size: 32px;
+  line-height: 1;
+}
+
+
+.vida-dealer-locator__breakdown-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+
+.vida-dealer-locator__breakdown-card {
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid #e4e4e4;
+  border-radius: 10px;
+}
+
+
+.vida-dealer-locator__breakdown-card h4 {
+  margin: 0 0 10px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+
+.vida-dealer-locator__breakdown-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0;
+  color: #555;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.25;
+}
+
+.vida-dealer-locator__breakdown-row + .vida-dealer-locator__breakdown-row {
+  margin-top: 12px;
+}
+
+.vida-dealer-locator__breakdown-row strong {
+  color: #333;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.vida-dealer-locator__breakdown-total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 16px;
+  padding: 16px 0;
+  border-top: 1px solid #d6d6d6;
+  border-bottom: 1px solid #d6d6d6;
+  font-size: 14px;
+  line-height: 1.25;
+}
+
+.vida-dealer-locator__breakdown-total strong {
+  font-size: 16px;
+  font-weight: 530;
+  white-space: nowrap;
+}
+
+
+.vida-dealer-locator__note {
+  margin: 16px 0 0;
+  color: #555;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.vida-dealer-locator__note strong,
+.vida-dealer-locator__note b {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+
+.vida-dealer-locator__error {
+  margin: 12px 0 0;
+  color: #b42318;
+  font-size: 14px;
+}
+
+
+.vida-dealer-locator__error[hidden] {
+  display: none;
+}
+
+
+@media (width <= 1024px) {
+  .vida-dealer-locator__popular {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+
+  .vida-dealer-locator__popular-list {
+    width: 100%;
+  }
+}
+
+
+@media (width <= 767px) {
+  .vida-dealer-locator {
+    padding: 48px 16px 32px;
+  }
+
+
+  .vida-dealer-locator__intro {
+    margin-bottom: 32px;
+  }
+
+
+  .vida-dealer-locator__heading {
+    margin-bottom: 8px;
+    font-size: 32px;
+    font-weight: 600;
+    line-height: var(--heading-xl-mobile-line-height, 1.12);
+  }
+
+
+  .vida-dealer-locator__subheading {
+    max-width: 340px;
+    margin: 0 auto;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.4;
+  }
+
+
+  .vida-dealer-locator__city {
+    margin-bottom: 12px;
+  }
+
+
+  .vida-dealer-locator__city-input {
+    height: 56px;
+    padding-left: 16px;
+    font-size: 20px;
+    font-weight: 500;
+  }
+
+
+  .vida-dealer-locator__search-icon {
+    right: 14px;
+    font-size: 25px;
+  }
+
+
+  .vida-dealer-locator__suggestion {
+    padding: 10px 12px;
+    font-size: 16px;
+  }
+
+
+  .vida-dealer-locator__popular {
+    align-items: stretch;
+    gap: 0;
+    margin-bottom: 32px;
+  }
+
+  .vida-dealer-locator__popular-label {
+    width: 100%;
+    padding: 12px 0;
+    border-bottom: 1px solid #dedede;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.4;
+  }
+
+  .vida-dealer-locator__popular-label-desktop {
+    display: none;
+  }
+
+  .vida-dealer-locator__popular-label-mobile {
+    display: inline;
+  }
+
+  .vida-dealer-locator__popular-list {
+    gap: 4px;
+    padding: 12px 0 8px;
+  }
+
+  .vida-dealer-locator__city-chip {
+    padding: 8px 12px;
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+
+  .vida-dealer-locator__price {
+    align-items: center;
+    gap: 8px;
+    min-height: 76px;
+    padding: 16px;
+    border-radius: 14px;
+  }
+
+
+  .vida-dealer-locator__price-copy {
+    flex: 1 1 55%;
+    gap: 2px;
+  }
+
+
+  .vida-dealer-locator__price-title {
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.25;
+  }
+
+
+  .vida-dealer-locator__model-select {
+    max-width: 100%;
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.25;
+  }
+
+
+  .vida-dealer-locator__price-side {
+    gap: 6px;
+  }
+
+
+  .vida-dealer-locator__price-value {
+    font-size: 20px;
+    font-weight: 600;
+  }
+
+
+  .vida-dealer-locator__info-button {
+    width: 22px;
+    height: 22px;
+    border-width: 1.5px;
+    font-size: 15px;
+  }
+
+
+  .vida-dealer-locator__breakdown {
+    top: calc(100% - 1px);
+    right: 0;
+    width: min(276px, 100%);
+    padding: 16px;
+  }
+
+  .vida-dealer-locator__breakdown::before {
+    right: 28px;
+    width: 12px;
+    height: 12px;
+    top: -6px;
+  }
+
+  .vida-dealer-locator__breakdown-header {
+    margin-bottom: 16px;
+    padding-bottom: 16px;
+  }
+
+  .vida-dealer-locator__breakdown-header h3 {
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .vida-dealer-locator__close {
+    font-size: 24px;
+  }
+
+  .vida-dealer-locator__breakdown-grid {
+    gap: 0;
+  }
+
+  .vida-dealer-locator__breakdown-row {
+    gap: 4px;
+    font-size: 14px;
+  }
+
+  .vida-dealer-locator__breakdown-row + .vida-dealer-locator__breakdown-row {
+    margin-top: 4px;
+  }
+
+  .vida-dealer-locator__breakdown-total {
+    margin-top: 16px;
+    padding: 16px 0;
+    font-size: 14px;
+  }
+
+  .vida-dealer-locator__breakdown-total strong {
+    font-size: 16px;
+  }
+
+  .vida-dealer-locator__note {
+    margin-top: 16px;
+    font-size: 12px;
+  }
 }

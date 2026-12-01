@@ -59,6 +59,20 @@
         {
           "component": "text",
           "valueType": "string",
+          "name": "popularCityLabel",
+          "label": "Popular cities label (desktop)",
+          "value": "popular cities"
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "popularCityLabelMobile",
+          "label": "Popular cities label (mobile)",
+          "value": "Search for your city or select from the popular cities below to explore nearby VIDA dealerships."
+        },
+        {
+          "component": "text",
+          "valueType": "string",
           "name": "priceMasterApi",
           "label": "Price master API",
           "value": "/content/dam/vida/config/price-master.json.gzip"
@@ -110,6 +124,5 @@
     }
   ]
 }
-
 
 
