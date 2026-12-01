@@ -14,12 +14,22 @@ const BLOCK = 'dealer-city-selector';
 const SETTINGS = {
   defaults: {
     heading: 'Locate us everywhere',
+    headingHighlight: '',
     subheading: 'Find our experience centres, authorized dealers and service centres across India.',
     popularCityLabel: 'Explore popular cities',
     cityPlaceholder: 'Search for your city',
   },
   // Same order as the fields in _dealer-city-selector.json (used for single-cell rows).
   fieldOrder: [
+    'heading',
+    'headinghighlight',
+    'subheading',
+    'cityapi',
+    'popularcitylabel',
+    'popularcityapi',
+    'defaultcityname',
+  ],
+  legacyFieldOrder: [
     'heading',
     'subheading',
     'cityapi',
@@ -36,13 +46,17 @@ const SETTINGS = {
  */
 function readAuthorConfig(block) {
   const config = {};
-  [...block.children].forEach((row, index) => {
+  const rows = [...block.children];
+  const fieldOrder = rows.length === SETTINGS.legacyFieldOrder.length
+    ? SETTINGS.legacyFieldOrder
+    : SETTINGS.fieldOrder;
+  rows.forEach((row, index) => {
     const cells = [...row.children];
     if (!cells.length) return;
     const isPair = cells.length > 1;
     const key = isPair
       ? cells[0].textContent.trim().toLowerCase().replace(/[^a-z0-9]/g, '')
-      : SETTINGS.fieldOrder[index];
+      : fieldOrder[index];
     const value = (isPair ? cells[1] : cells[0]).textContent.trim();
     if (key && value) config[key] = value;
   });
@@ -55,6 +69,7 @@ function readAuthorConfig(block) {
 function resolveSettings(authored) {
   return {
     heading: authored.heading || SETTINGS.defaults.heading,
+    headingHighlight: authored.headinghighlight || SETTINGS.defaults.headingHighlight,
     subheading: authored.subheading || SETTINGS.defaults.subheading,
     cityApi: authored.cityapi || undefined,
     popularCityLabel: authored.popularcitylabel || SETTINGS.defaults.popularCityLabel,
@@ -221,8 +236,15 @@ export default async function decorate(block) {
 
   const container = createElement('div', `${BLOCK}__container`);
   const intro = createElement('div', `${BLOCK}__intro`);
+  const heading = createElement('h1', `${BLOCK}__heading`, settings.heading);
+  if (settings.headingHighlight) {
+    heading.append(
+      document.createTextNode(' '),
+      createElement('span', `${BLOCK}__heading-highlight`, settings.headingHighlight),
+    );
+  }
   intro.append(
-    createElement('h1', `${BLOCK}__heading`, settings.heading),
+    heading,
     createElement('h3', `${BLOCK}__subheading`, settings.subheading),
   );
   const picker = buildCityPicker();
@@ -255,6 +277,11 @@ export default async function decorate(block) {
       button.setAttribute('aria-pressed', String(isActive));
     });
     setSelectedDealerCity(city);
+    // eslint-disable-next-line no-console
+    console.info('[dealer-city-selector] Selected city:', {
+      id: city.id,
+      cityName: city.cityName,
+    });
   };
 
   const selectCity = (city) => {

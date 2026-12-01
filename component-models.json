@@ -277,7 +277,14 @@
         "valueType": "string",
         "name": "heading",
         "label": "Heading",
-        "value": "Locate us everywhere"
+        "value": "Locate us"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "headingHighlight",
+        "label": "Heading highlight",
+        "value": "everywhere"
       },
       {
         "component": "text",

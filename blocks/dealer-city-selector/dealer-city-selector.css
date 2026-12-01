@@ -26,6 +26,10 @@
   text-align: center;
 }
 
+.dealer-city-selector__heading-highlight {
+  background: var(--color-vida-500, #FF5310);
+}
+
 .dealer-city-selector__subheading {
   margin: 0 0 56px;
   font-size: 20px;
