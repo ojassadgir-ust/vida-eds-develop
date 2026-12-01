@@ -27,7 +27,7 @@
 }
 
 .dealer-city-selector__heading-highlight {
-  background: var(--color-vida-500, #FF5310);
+  color: var(--color-vida-500, #FF5310);
 }
 
 .dealer-city-selector__subheading {
