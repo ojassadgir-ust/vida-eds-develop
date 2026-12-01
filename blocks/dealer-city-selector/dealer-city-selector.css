@@ -1,0 +1,282 @@
+.dealer-city-selector {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 56px 64px;
+  color: #1d1b1b;
+  font-family: brand-font, "PP Neue Montreal", Arial, sans-serif;
+}
+
+.dealer-city-selector *,
+.dealer-city-selector *::before,
+.dealer-city-selector *::after {
+  box-sizing: border-box;
+}
+
+/* Intro */
+.dealer-city-selector__intro {
+  text-align: center;
+}
+
+.dealer-city-selector__heading {
+  margin: 0 0 8px;
+  font-size: 48px;
+  font-weight: 530;
+  line-height: var(--heading-xl-line-height, 1.08);
+  letter-spacing: var(--heading-xl-letter-spacing, -0.03em);
+  text-align: center;
+}
+
+.dealer-city-selector__subheading {
+  margin: 0 0 56px;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: var(--body-l-regular-line-height, 1.35);
+  letter-spacing: var(--body-l-regular-letter-spacing, -0.015em);
+  text-align: center;
+}
+
+/* City input */
+.dealer-city-selector__city {
+  position: relative;
+  z-index: 5;
+  width: 40%;
+  min-width: 320px;
+  max-width: 100%;
+  margin: 0 auto 56px;
+}
+
+.dealer-city-selector__input-wrap {
+  position: relative;
+}
+
+.dealer-city-selector__city-input {
+  display: block;
+  width: 100%;
+  padding: 16px 52px 16px 16px;
+  border: 1px solid #dedede;
+  border-radius: 10px;
+  background: #fff;
+  color: #1d1b1b;
+  font: inherit;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.25;
+  outline: none;
+  appearance: none;
+}
+
+.dealer-city-selector__city-input::-webkit-search-cancel-button {
+  appearance: none;
+}
+
+.dealer-city-selector__city-input:focus {
+  border-color: #aaa;
+  box-shadow: 0 0 0 2px rgb(255 83 16 / 10%);
+}
+
+.dealer-city-selector__search-icon {
+  position: absolute;
+  top: 50%;
+  right: 16px;
+  width: 24px;
+  height: 24px;
+  background: url("data:image/svg+xml,%3Csvg width='24' height='24' viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='11' cy='11' r='7' stroke='%23999' stroke-width='1.5'/%3E%3Cpath d='M20 20l-4-4' stroke='%23999' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center / contain;
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+.dealer-city-selector__suggestions {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  left: 0;
+  z-index: 10;
+  max-height: 320px;
+  margin: 0;
+  padding: 6px;
+  overflow-y: auto;
+  border: 1px solid #e5e5e5;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 10%);
+  list-style: none;
+}
+
+.dealer-city-selector__suggestions[hidden] {
+  display: none;
+}
+
+.dealer-city-selector__suggestion {
+  padding: 12px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 20px;
+}
+
+.dealer-city-selector__suggestion:hover,
+.dealer-city-selector__suggestion:focus {
+  outline: none;
+  background: #faf5f1;
+  color: #ff5310;
+}
+
+/* Popular cities */
+.dealer-city-selector__popular[hidden] {
+  display: none;
+}
+
+.dealer-city-selector__popular-label {
+  margin: 0 0 24px;
+  font-size: 24px;
+  font-weight: 530;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.dealer-city-selector__popular-list {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dealer-city-selector__popular-item {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.dealer-city-selector__city-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  height: 100%;
+  padding: 24px 8px 20px;
+  border: 1px solid #d4d4d4;
+  border-radius: 16px;
+  background: #fff;
+  color: #1d1b1b;
+  cursor: pointer;
+  font: inherit;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.25;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.dealer-city-selector__city-card:hover,
+.dealer-city-selector__city-card:focus-visible,
+.dealer-city-selector__city-card.is-active {
+  border-color: #ff5310;
+}
+
+.dealer-city-selector__city-card.is-active {
+  background: #fff8f5;
+}
+
+.dealer-city-selector__city-card:focus-visible {
+  outline: 2px solid #ff5310;
+  outline-offset: 2px;
+}
+
+.dealer-city-selector__city-icon {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 100%;
+  max-width: 108px;
+  aspect-ratio: 108 / 84;
+  background: url("data:image/svg+xml,%3Csvg width='108' height='54' viewBox='0 0 108 54' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath opacity='0.5' d='M108 54C108 39.6783 102.311 25.9432 92.1838 15.8162C82.0568 5.68927 68.3217 1.08126e-06 54 0C39.6783 -1.08126e-06 25.9432 5.68927 15.8162 15.8162C5.68927 25.9432 2.16252e-06 39.6783 0 54L54 54H108Z' fill='url(%23cityBg)'/%3E%3Cdefs%3E%3ClinearGradient id='cityBg' x1='54' y1='0' x2='54' y2='64.5' gradientUnits='userSpaceOnUse'%3E%3Cstop stop-color='%23F7DACF'/%3E%3Cstop offset='1' stop-color='white'/%3E%3C/linearGradient%3E%3C/defs%3E%3C/svg%3E") no-repeat center bottom / 100% auto;
+}
+
+.dealer-city-selector__city-image {
+  display: block;
+  width: 77.78%;
+  max-width: 84px;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+
+.dealer-city-selector__city-name {
+  display: block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+
+/* Status */
+.dealer-city-selector__error {
+  margin: 12px 0 0;
+  color: #b42318;
+  font-size: 14px;
+  text-align: center;
+}
+
+.dealer-city-selector__error[hidden] {
+  display: none;
+}
+
+@media (width <= 1024px) {
+  .dealer-city-selector__city {
+    width: 60%;
+  }
+}
+
+@media (width <= 767px) {
+  .dealer-city-selector {
+    padding: 36px 16px;
+  }
+
+  .dealer-city-selector__heading {
+    font-size: 32px;
+    line-height: var(--heading-xl-mobile-line-height, 1.12);
+  }
+
+  .dealer-city-selector__subheading {
+    margin-bottom: 36px;
+    font-size: 16px;
+    line-height: 1.4;
+  }
+
+  .dealer-city-selector__city {
+    width: 100%;
+    min-width: 0;
+    margin-bottom: 36px;
+  }
+
+  .dealer-city-selector__city-input {
+    padding: 12px 48px 12px 12px;
+    font-size: 16px;
+  }
+
+  .dealer-city-selector__search-icon {
+    right: 12px;
+  }
+
+  .dealer-city-selector__suggestion {
+    padding: 10px 12px;
+    font-size: 16px;
+  }
+
+  .dealer-city-selector__popular-label {
+    margin-bottom: 16px;
+    font-size: 20px;
+  }
+
+  .dealer-city-selector__popular-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .dealer-city-selector__city-card {
+    gap: 8px;
+    padding: 16px 4px 12px;
+    font-size: 16px;
+  }
+}

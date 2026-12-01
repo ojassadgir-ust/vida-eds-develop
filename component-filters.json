@@ -29,8 +29,7 @@
       "vida-blog",
       "vida-pdp-specs",
       "vida-dealer-locator",
-      "dealer-locator-city",
-      "dealer-locator-price"
+      "dealer-city-selector"
     ]
   },
   {
@@ -67,11 +66,7 @@
     ]
   },
   {
-    "id": "dealer-locator-city-filter",
-    "components": []
-  },
-  {
-    "id": "dealer-locator-price-filter",
+    "id": "dealer-city-selector-filter",
     "components": []
   },
   {

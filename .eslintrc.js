@@ -27,7 +27,7 @@ module.exports = {
       'vida-pdp-specs': 20,
       'vida-pdp-variant': 20,
       'vida-dealer-locator': 15,
-      'dealer-locator-city': 15,
+      'dealer-city-selector': 10,
       'dealer-locator-price': 15,
     }],
 

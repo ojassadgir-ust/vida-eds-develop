@@ -1,0 +1,75 @@
+{
+  "definitions": [
+    {
+      "title": "Dealer City Selector",
+      "id": "dealer-city-selector",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/block/v1/block",
+            "template": {
+              "name": "Dealer City Selector",
+              "model": "dealer-city-selector",
+              "filter": "dealer-city-selector-filter"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "models": [
+    {
+      "id": "dealer-city-selector",
+      "fields": [
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "heading",
+          "label": "Heading",
+          "value": "Locate us everywhere"
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "subheading",
+          "label": "Subheading",
+          "value": "Find our experience centres, authorized dealers and service centres across India."
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "cityApi",
+          "label": "City master API",
+          "value": "/content/dam/vida/config/city-master.json.gzip"
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "popularCityLabel",
+          "label": "Popular cities label",
+          "value": "Explore popular cities"
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "popularCityApi",
+          "label": "Popular cities API",
+          "value": "/content/vida/language-masters/en/popular-cities.10.json"
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "defaultCityName",
+          "label": "Default selected city name",
+          "value": "Delhi"
+        }
+      ]
+    }
+  ],
+  "filters": [
+    {
+      "id": "dealer-city-selector-filter",
+      "components": []
+    }
+  ]
+}
