@@ -628,14 +628,15 @@
 //   },
 //   defaults: {
 //     heading: 'Locate us everywhere',
-//     subheading: 'Find our experience centres, authorized dealers and service centres across India.',
+// subheading: 'Find our experience centres, authorized dealers and service centres across India.',
 //     priceTitle: 'Effective price in your city',
 //     cityPlaceholder: 'Search for your city',
 //     priceUnavailable: 'Price currently unavailable',
 //     currency: '₹',
 //     popularCityLabel: 'Popular cities',
 //     popularCityLabelMobile:
-//       'Search for your city or select from the popular cities below to explore nearby VIDA dealerships.',
+// 'Search for your city or select from the popular cities below to explore nearby',
+// VIDA dealerships.',
 //   },
 //   selectors: {
 //     close: '[data-price-close]',
@@ -970,7 +971,7 @@
 //     [labels.discounts, breakdown?.discount],
 //   ].map(([label, value]) => {
 //     const row = createElement('div', SETTINGS.classes.breakdownRow);
-//     row.append(createElement('span', '', label), createElement('strong', '', formatPrice(value)));
+// row.append(createElement('span', '', label), createElement('strong', '', formatPrice(value)));
 //     return row;
 //   });
 
@@ -1081,7 +1082,7 @@
 //       if (requestId !== priceRequest) return;
 
 //       if (priceDetails?.detailedError) {
-//         console.warn('VIDA dealer locator: detailed price request failed.', priceDetails.detailedError);
+// console.warn('VIDA dealer locator: detailed price request failed.', priceDetails.detailedError);
 //       }
 //       console.info('VIDA dealer locator: matched price-master row.', priceDetails?.masterRow);
 //       console.info('VIDA dealer locator: detailed-price response row.', priceDetails?.detailed);
