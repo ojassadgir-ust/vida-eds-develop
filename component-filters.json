@@ -71,6 +71,10 @@
     "components": []
   },
   {
+    "id": "dealer-model-price-selector-filter",
+    "components": []
+  },
+  {
     "id": "dirte-k3-banner",
     "components": [
       "dirte-k3-content",

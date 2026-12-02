@@ -324,6 +324,137 @@
     ]
   },
   {
+    "id": "dealer-model-price-selector",
+    "fields": [
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "heading",
+        "label": "Heading (selected city is appended)",
+        "value": "Pricing & subsidy in"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "subheading",
+        "label": "Subheading",
+        "value": "A quick summary here - the full detail lives on two separate, state-wise pages you can jump to below."
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "priceTitle",
+        "label": "Price title (selected city is appended)",
+        "value": "Effective price in"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "priceModelPrefix",
+        "label": "Price model prefix",
+        "value": "VIDA"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "variantsApi",
+        "label": "Models / variants API",
+        "value": "/content/vida/in/en/sf-master/jcr:content.vida-commerce.json"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "priceMasterApi",
+        "label": "Price master API",
+        "value": "/content/dam/vida/config/price-master.json.gzip"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "priceBreakdownApi",
+        "label": "Price breakdown API (prefix)",
+        "value": "/content/vida/in/en/sf-master/jcr:content.detailed-ProductPrice"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "effectivePriceTableHeading",
+        "label": "Effective price table heading",
+        "value": "Taxable effective price"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "effectivePriceLabel1",
+        "label": "Effective price label 1",
+        "value": "Ex-showroom"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "effectivePriceLabel2",
+        "label": "Effective price label 2",
+        "value": "GST"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "fullPriceBreakdownLinkLabel",
+        "label": "Full price breakdown link label",
+        "value": "Full price breakup"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "fullPriceBreakdownLinkUrl",
+        "label": "Full price breakdown link URL",
+        "value": ""
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "subsidyOffersLabel",
+        "label": "Subsidy and offers table heading",
+        "value": "Subsidy & offers"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "evSubsidyLinkLabel",
+        "label": "EV subsidy details link label",
+        "value": "EV subsidy details"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "evSubsidyLinkUrl",
+        "label": "EV subsidy details link URL",
+        "value": ""
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "subsidyLabel1",
+        "label": "Subsidy label 1",
+        "value": "PM E-Drive"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "subsidyLabel2",
+        "label": "Subsidy label 2",
+        "value": "State Subsidy"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "offerLabel1",
+        "label": "Offer label 1",
+        "value": "Offers"
+      }
+    ]
+  },
+  {
     "id": "dirte-k3-banner",
     "fields": [
       {
