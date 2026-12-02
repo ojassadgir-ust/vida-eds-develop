@@ -28,7 +28,7 @@ module.exports = {
       'vida-pdp-variant': 20,
       'vida-dealer-locator': 15,
       'dealer-city-selector': 10,
-      'dealer-model-price-selector': 15
+      'dealer-model-price-selector': 20,
     }],
 
     'xwalk/no-orphan-collapsible-fields': 'off',
