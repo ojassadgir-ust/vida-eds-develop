@@ -1,0 +1,191 @@
+/* DIRTE K3 Hero — full-bleed video hero with centered overlay content. */
+
+.dirte-k3-hero,
+.dirte-k3-hero * {
+  box-sizing: border-box;
+}
+
+.dirte-k3-hero {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: var(--surface-inverse);
+}
+
+.dirte-k3-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: rgb(0 0 0 / 48%);
+}
+
+.dirte-k3-hero-media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.dirte-k3-hero-video-desktop,
+.dirte-k3-hero-video-mobile {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.dirte-k3-hero-video-mobile {
+  display: none;
+}
+
+.dirte-k3-hero-content-wrapper {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 0 16px;
+  text-align: center;
+}
+
+.dirte-k3-hero-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  max-width: 720px;
+}
+
+.dirte-k3-hero-eyebrow {
+  margin: 0;
+  color: var(--content-inverse);
+  font-size: var(--fs-body-lg);
+  line-height: var(--lh-body-lg);
+  letter-spacing: var(--ls-body-lg);
+}
+
+.dirte-k3-hero-heading {
+  margin: 0;
+  color: var(--content-inverse);
+  font-size: var(--fs-heading-xl);
+  line-height: var(--lh-heading-xl);
+  letter-spacing: var(--ls-heading-xl);
+  font-weight: var(--fw-medium, 600);
+}
+
+.dirte-k3-hero-logo-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 400px;
+}
+
+.dirte-k3-hero-logo {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.dirte-k3-hero-subheading {
+  margin: 0;
+  color: var(--content-inverse);
+  font-size: var(--fs-body-lg);
+  line-height: var(--lh-body-lg);
+  letter-spacing: var(--ls-body-lg);
+  font-weight: var(--fw-medium, 600);
+}
+
+.dirte-k3-hero-cta {
+  margin-top: 8px;
+}
+
+.dirte-k3-hero-badges {
+  position: absolute;
+  right: 24px;
+  bottom: 24px;
+  z-index: 2;
+  display: flex;
+  gap: 8px;
+}
+
+.dirte-k3-hero-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface-primary);
+  border-radius: 8px;
+  padding: 4px;
+}
+
+.dirte-k3-hero-badge img {
+  display: block;
+  height: 48px;
+  width: auto;
+  object-fit: contain;
+}
+
+/* Tablet (768px - 1023px). */
+@media (width <= 1023px) and (width >= 768px) {
+  .dirte-k3-hero-text {
+    max-width: 560px;
+  }
+}
+
+/* Mobile (<= 767px). */
+@media (width <= 767px) {
+  .dirte-k3-hero {
+    height: 100vh;
+    min-height: 100vh;
+  }
+
+  .dirte-k3-hero-video-desktop {
+    display: none;
+  }
+
+  .dirte-k3-hero-video-mobile {
+    display: block;
+  }
+
+  .dirte-k3-hero-text {
+    max-width: 285px;
+    gap: 12px;
+  }
+
+  .dirte-k3-hero-eyebrow {
+    font-size: var(--fs-body-md);
+    line-height: var(--lh-body-md);
+  }
+
+  .dirte-k3-hero-heading {
+    font-size: var(--fs-heading-lg);
+    line-height: var(--lh-heading-lg);
+  }
+
+  .dirte-k3-hero-logo-wrapper {
+    max-width: 260px;
+  }
+
+  .dirte-k3-hero-subheading {
+    font-size: var(--fs-body-md);
+    line-height: var(--lh-body-md);
+  }
+
+  .dirte-k3-hero-badges {
+    right: 50%;
+    bottom: 32px;
+    transform: translateX(50%);
+  }
+
+  .dirte-k3-hero-badge img {
+    height: 36px;
+  }
+}

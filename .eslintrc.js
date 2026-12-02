@@ -24,6 +24,7 @@ module.exports = {
       'vida-removable-battery': 5,
       'variant-selector-item': 6,
       'web-popup': 30,
+      'dirte-k3-hero-content': 5,
     }],
 
     'xwalk/no-orphan-collapsible-fields': 'off',
