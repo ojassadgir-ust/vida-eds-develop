@@ -1,8 +1,8 @@
 /**
  * DIRTE K3 Hero block.
  * Full-bleed video hero (desktop/mobile sources) with an eyebrow, a single
- * SEO h1 heading, optional heading logo, subheading, CTA button and award
- * badges, built from the authored rows.
+ * SEO h1 heading (brand text + optional inline logo + heading text),
+ * subheading, CTA button and award badges, built from the authored rows.
  */
 
 import { moveInstrumentation } from '../../scripts/scripts.js';
@@ -14,20 +14,21 @@ function getVideoSrc(row) {
   return link?.getAttribute('href') || row.textContent.trim();
 }
 
-// Row order: eyebrow, heading, heading logo, subheading, CTA.
+// Row order: eyebrow, heading brand, heading logo, heading text, subheading, CTA.
 function getContent(contentElement) {
   if (!contentElement) {
     return {
-      eyebrow: '', heading: '', logo: null, subheading: '', cta: null,
+      eyebrow: '', headingBrand: '', logo: null, headingText: '', subheading: '', cta: null,
     };
   }
   const children = Array.from(contentElement.children);
   return {
     eyebrow: children[0]?.textContent?.trim() || '',
-    heading: children[1]?.textContent?.trim() || '',
+    headingBrand: children[1]?.textContent?.trim() || '',
     logo: children[2] || null,
-    subheading: children[3]?.textContent?.trim() || '',
-    cta: children[4]?.querySelector('a') || null,
+    headingText: children[3]?.textContent?.trim() || '',
+    subheading: children[4]?.textContent?.trim() || '',
+    cta: children[5]?.querySelector('a') || null,
   };
 }
 
@@ -78,26 +79,45 @@ function createEyebrow(text, sourceRow) {
   return eyebrow;
 }
 
-function createHeading(text, sourceRow) {
-  if (!text) return null;
+// Builds the single SEO H1, combining brand text, an optional inline logo
+// image, and the rest of the heading so crawlers see one coherent heading.
+function createHeading(headingBrand, logoElement, headingText, sourceRows) {
+  if (!headingBrand && !headingText) return null;
+  const [brandRow, logoRow, textRow] = sourceRows;
+
   const heading = document.createElement('h1');
   heading.className = 'dirte-k3-hero-heading';
-  heading.textContent = text;
-  if (sourceRow) moveInstrumentation(sourceRow, heading);
-  return heading;
-}
 
-function createLogo(logoElement) {
+  if (headingBrand) {
+    const brand = document.createElement('span');
+    brand.className = 'dirte-k3-hero-heading-brand';
+    brand.textContent = headingBrand;
+    if (brandRow) moveInstrumentation(brandRow, brand);
+    heading.appendChild(brand);
+  }
+
   const img = logoElement?.querySelector('img');
-  if (!img) return null;
-  const logoWrapper = document.createElement('div');
-  logoWrapper.className = 'dirte-k3-hero-logo-wrapper';
-  const logo = document.createElement('img');
-  logo.className = 'dirte-k3-hero-logo';
-  logo.src = img.src;
-  logo.alt = img.alt || '';
-  logoWrapper.appendChild(logo);
-  return logoWrapper;
+  if (img) {
+    const logoWrapper = document.createElement('span');
+    logoWrapper.className = 'dirte-k3-hero-logo-wrapper';
+    const logo = document.createElement('img');
+    logo.className = 'dirte-k3-hero-logo';
+    logo.src = img.src;
+    logo.alt = img.alt || '';
+    logoWrapper.appendChild(logo);
+    if (logoRow) moveInstrumentation(logoRow, logoWrapper);
+    heading.appendChild(logoWrapper);
+  }
+
+  if (headingText) {
+    const text = document.createElement('span');
+    text.className = 'dirte-k3-hero-heading-text';
+    text.textContent = headingText;
+    if (textRow) moveInstrumentation(textRow, text);
+    heading.appendChild(text);
+  }
+
+  return heading;
 }
 
 function createSubheading(text, sourceRow) {
@@ -163,13 +183,21 @@ export default function decorate(block) {
   const eyebrow = createEyebrow(content.eyebrow, contentChildren[0]);
   if (eyebrow) textWrapper.appendChild(eyebrow);
 
-  const heading = createHeading(content.heading, contentChildren[1]);
+  const heading = createHeading(
+    content.headingBrand,
+    content.logo,
+    content.headingText,
+    [contentChildren[1], contentChildren[2], contentChildren[3]],
+  );
   if (heading) textWrapper.appendChild(heading);
 
-  const logo = createLogo(content.logo);
-  if (logo) textWrapper.appendChild(logo);
+  if (heading && content.subheading) {
+    const divider = document.createElement('hr');
+    divider.className = 'dirte-k3-hero-divider';
+    textWrapper.appendChild(divider);
+  }
 
-  const subheading = createSubheading(content.subheading, contentChildren[3]);
+  const subheading = createSubheading(content.subheading, contentChildren[4]);
   if (subheading) textWrapper.appendChild(subheading);
 
   const cta = createCTA(content.cta);

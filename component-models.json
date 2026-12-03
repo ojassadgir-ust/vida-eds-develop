@@ -379,16 +379,23 @@
       {
         "component": "text",
         "valueType": "string",
-        "name": "heading",
-        "label": "Heading (rendered as H1)",
+        "name": "heading-brand",
+        "label": "Heading Brand (e.g. VIDA) — part of the H1",
         "value": ""
       },
       {
         "component": "reference",
         "valueType": "string",
         "name": "logo",
-        "label": "Heading Logo (optional)",
+        "label": "Heading Logo (optional, rendered inline in the H1)",
         "multi": false
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "heading-text",
+        "label": "Heading Text (e.g. Electric Dirt Bike for Kids) — part of the H1",
+        "value": ""
       },
       {
         "component": "text",
