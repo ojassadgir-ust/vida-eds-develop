@@ -1,10 +1,3 @@
-/**
- * DIRTE K3 Hero block.
- * Full-bleed video hero (desktop/mobile sources) with an eyebrow, a single
- * SEO h1 heading (brand text + optional inline logo + heading text),
- * subheading, CTA button and award badges, built from the authored rows.
- */
-
 import { moveInstrumentation } from '../../scripts/scripts.js';
 import buildButton from '../../scripts/common-components/build-button.js';
 
@@ -88,12 +81,15 @@ function createHeading(headingBrand, logoElement, headingText, sourceRows) {
   const heading = document.createElement('h1');
   heading.className = 'dirte-k3-hero-heading';
 
+  const brandGroup = document.createElement('span');
+  brandGroup.className = 'dirte-k3-hero-heading-top';
+
   if (headingBrand) {
     const brand = document.createElement('span');
     brand.className = 'dirte-k3-hero-heading-brand';
     brand.textContent = headingBrand;
     if (brandRow) moveInstrumentation(brandRow, brand);
-    heading.appendChild(brand);
+    brandGroup.appendChild(brand);
   }
 
   const img = logoElement?.querySelector('img');
@@ -106,8 +102,10 @@ function createHeading(headingBrand, logoElement, headingText, sourceRows) {
     logo.alt = img.alt || '';
     logoWrapper.appendChild(logo);
     if (logoRow) moveInstrumentation(logoRow, logoWrapper);
-    heading.appendChild(logoWrapper);
+    brandGroup.appendChild(logoWrapper);
   }
+
+  if (brandGroup.children.length) heading.appendChild(brandGroup);
 
   if (headingText) {
     const text = document.createElement('span');

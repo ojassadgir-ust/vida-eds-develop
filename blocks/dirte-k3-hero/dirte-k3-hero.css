@@ -87,6 +87,13 @@
   font-weight: var(--fw-medium);
 }
 
+.dirte-k3-hero-heading-top {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0.3em;
+}
+
 .dirte-k3-hero-heading-brand,
 .dirte-k3-hero-heading-text {
   display: inline-block;
@@ -155,6 +162,24 @@
   object-fit: contain;
 }
 
+/* Desktop: keep the complete hero heading on one line. */
+@media (width >= 1024px) {
+  .dirte-k3-hero-text {
+    max-width: 95vw;
+  }
+
+  .dirte-k3-hero-heading {
+    flex-wrap: nowrap;
+    font-size: clamp(30px, 3.2vw, var(--fs-heading-xl));
+    white-space: nowrap;
+  }
+
+  .dirte-k3-hero-heading-brand,
+  .dirte-k3-hero-heading-text {
+    white-space: nowrap;
+  }
+}
+
 /* Tablet (768px - 1023px). */
 @media (width <= 1023px) and (width >= 768px) {
   .dirte-k3-hero-text {
@@ -178,7 +203,7 @@
   }
 
   .dirte-k3-hero-text {
-    max-width: 85vw;
+    max-width: 100%;
     gap: 12px;
   }
 
@@ -186,6 +211,13 @@
     font-size: var(--fs-heading-sm);
     line-height: var(--lh-heading-sm);
     letter-spacing: var(--ls-heading-sm);
+  }
+
+  /* Shrunk so "Electric Dirt Bike for Kids" stays on a single line below
+     the VIDA + logo line, instead of wrapping a third time. */
+  .dirte-k3-hero-heading {
+    font-size: clamp(26px, 8.5vw, 34px);
+    line-height: 1.15;
   }
 
   .dirte-k3-hero-subheading {
