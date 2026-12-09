@@ -401,6 +401,25 @@
     ]
   },
   {
+    "id": "k3-text-reveal",
+    "fields": [
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "eyebrow-text",
+        "label": "Eyebrow Text",
+        "value": ""
+      },
+      {
+        "component": "richtext",
+        "valueType": "string",
+        "name": "headline-text",
+        "label": "Headline Text",
+        "value": ""
+      }
+    ]
+  },
+  {
     "id": "text-banner",
     "fields": [
       {
