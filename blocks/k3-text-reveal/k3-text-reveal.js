@@ -39,7 +39,7 @@ function createHeadline(headlineRow) {
   return headline;
 }
 
-// Reveal the animation once the block is mostly in view, honoring reduced-motion preference.
+// Reveal the animation when a reachable portion of the block is in view.
 function observeReveal(block) {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     block.classList.add(ANIM_ACTIVE_CLASS);
@@ -51,7 +51,7 @@ function observeReveal(block) {
       block.classList.add(ANIM_ACTIVE_CLASS);
       observer.disconnect();
     }
-  }, { threshold: 0.8 });
+  }, { threshold: 0.25 });
   observer.observe(block);
 }
 
