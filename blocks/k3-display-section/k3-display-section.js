@@ -168,6 +168,8 @@ function buildVideo(config) {
 }
 
 export default function decorate(block) {
+  if (window.origin?.includes('author')) return;
+
   const rows = [...block.children];
   const config = parseMainRows(rows);
   const itemRows = rows.slice(MAIN_FIELDS.length);
