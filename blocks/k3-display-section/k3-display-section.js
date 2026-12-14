@@ -248,10 +248,18 @@ export default function decorate(block) {
   let sliderInput = null;
   let sliderLabelButtons = [];
 
+  function updateSliderProgress() {
+    if (!sliderInput) return;
+    const max = Number.parseInt(sliderInput.max, 10);
+    const progress = max > 0 ? (selectedSize / max) * 100 : 0;
+    sliderInput.value = String(selectedSize);
+    sliderInput.style.setProperty('--slider-progress', `${progress}%`);
+  }
+
   function setSize(index) {
     const max = sizeLabels.length - 1;
     selectedSize = Math.min(Math.max(index, 0), max);
-    if (sliderInput) sliderInput.value = String(selectedSize);
+    updateSliderProgress();
     sliderLabelButtons.forEach((btn, i) => btn.classList.toggle('active', i === selectedSize));
     // eslint-disable-next-line no-use-before-define
     renderImage();
@@ -272,8 +280,8 @@ export default function decorate(block) {
   sliderInput.min = '0';
   sliderInput.max = String(sizeLabels.length - 1);
   sliderInput.step = '1';
-  sliderInput.value = String(selectedSize);
   sliderInput.className = 'k3-display-section__slider-input';
+  updateSliderProgress();
   sliderInput.addEventListener('input', (e) => setSize(Number.parseInt(e.target.value, 10)));
   trackContainer.append(sliderInput);
   slider.append(trackContainer);
