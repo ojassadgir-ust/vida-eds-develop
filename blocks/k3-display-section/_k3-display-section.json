@@ -54,49 +54,6 @@
         {
           "component": "select",
           "valueType": "string",
-          "name": "isPDP",
-          "label": "Layout",
-          "value": "false",
-          "options": [
-            { "name": "Home / Teaser", "value": "false" },
-            { "name": "Product Detail Page", "value": "true" }
-          ]
-        },
-        {
-          "component": "richtext",
-          "valueType": "string",
-          "name": "homeHeading",
-          "label": "Home Heading (teaser layout only)",
-          "value": ""
-        },
-        {
-          "component": "text",
-          "valueType": "string",
-          "name": "homeSubHeading",
-          "label": "Home Subheading (teaser layout only)",
-          "value": ""
-        },
-        {
-          "component": "reference",
-          "valueType": "string",
-          "name": "headingLogo",
-          "label": "Heading Logo (teaser layout only)",
-          "multi": false
-        },
-        {
-          "component": "select",
-          "valueType": "string",
-          "name": "showHeadingLogo",
-          "label": "Show Heading Logo",
-          "value": "false",
-          "options": [
-            { "name": "No", "value": "false" },
-            { "name": "Yes", "value": "true" }
-          ]
-        },
-        {
-          "component": "select",
-          "valueType": "string",
           "name": "showVideo",
           "label": "Show Video",
           "value": "false",
@@ -137,29 +94,29 @@
           "component": "text",
           "valueType": "string",
           "name": "sliderTitle",
-          "label": "Size Slider Title (PDP layout only)",
-          "value": ""
+          "label": "Size Slider Title",
+          "value": "Adjustable sizes"
         },
         {
           "component": "text",
           "valueType": "string",
           "name": "sizeLabelSmall",
           "label": "Size Label - Small",
-          "value": ""
+          "value": "Small"
         },
         {
           "component": "text",
           "valueType": "string",
           "name": "sizeLabelMedium",
           "label": "Size Label - Medium",
-          "value": ""
+          "value": "Medium"
         },
         {
           "component": "text",
           "valueType": "string",
           "name": "sizeLabelLarge",
           "label": "Size Label - Large",
-          "value": ""
+          "value": "Large"
         },
         {
           "component": "select",
@@ -190,20 +147,6 @@
             { "name": "No", "value": "false" },
             { "name": "Yes", "value": "true" }
           ]
-        },
-        {
-          "component": "text",
-          "valueType": "string",
-          "name": "ctaLabel",
-          "label": "CTA Label (teaser layout only)",
-          "value": ""
-        },
-        {
-          "component": "text",
-          "valueType": "string",
-          "name": "ctaUrl",
-          "label": "CTA URL (teaser layout only)",
-          "value": ""
         }
       ]
     },
