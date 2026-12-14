@@ -335,9 +335,11 @@
 }
 
 .k3-display-section__slider-input {
+  display: block;
   appearance: none;
   width: 100%;
   height: 6px;
+  margin: 0;
   border-radius: 999px;
   background: transparent;
   outline: none;
@@ -438,11 +440,12 @@
   .k3-display-section--pdp .k3-display-section__color-switcher-container {
     position: relative;
     box-sizing: border-box;
-    height: 650px;
-    min-height: 650px;
-    padding: 24px 80px 0;
-    flex-wrap: nowrap;
-    justify-content: center;
+    flex-flow: column nowrap;
+    height: auto;
+    min-height: 0;
+    gap: 0;
+    padding: 24px 80px 32px;
+    justify-content: flex-start;
   }
 
   .k3-display-section--home .k3-display-section__color-switcher-container {
@@ -501,22 +504,27 @@
   }
 
   .k3-display-section--pdp .k3-display-section__images-container {
-    flex: 0 1 900px;
+    flex: 0 0 auto;
     width: 100%;
     height: auto;
     max-width: 900px;
     aspect-ratio: 3 / 2;
+    margin-bottom: 70px;
   }
 
   .k3-display-section--pdp .k3-display-section__slider {
-    position: absolute;
-    bottom: 32px;
-    left: 50%;
+    position: static;
+    bottom: auto;
+    left: auto;
     width: 592px;
     max-width: calc(100% - 360px);
     padding: 0;
-    transform: translateX(-50%);
-    z-index: 3;
+    margin: 0;
+    transform: none;
+  }
+
+  .k3-display-section--pdp .k3-display-section__slider-track-container {
+    margin-top: 15px;
   }
 
   .k3-display-section__color-option {
@@ -586,7 +594,7 @@
     width: 100%;
     max-width: 425px;
     height: auto;
-    margin-bottom: 20px;
+    margin-bottom: 8px;
     aspect-ratio: 425 / 283;
   }
 
