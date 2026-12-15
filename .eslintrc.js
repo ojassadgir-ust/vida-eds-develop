@@ -20,6 +20,7 @@ module.exports = {
     'no-param-reassign': [2, { props: false }], // allow modifying properties of param
     'xwalk/max-cells': ['error', {
       '*': 4,
+      'k3-price-section': 12,
       'vida-service-stations': 9,
       'vida-removable-battery': 5,
       'variant-selector-item': 6,

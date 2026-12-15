@@ -1,0 +1,141 @@
+{
+  "definitions": [
+    {
+      "title": "K3 Price Section",
+      "id": "k3-price-section",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/block/v1/block",
+            "template": {
+              "name": "K3 Price Section",
+              "model": "k3-price-section",
+              "filter": "k3-price-section"
+            }
+          }
+        }
+      }
+    },
+    {
+      "title": "K3 Price City",
+      "id": "k3-price-section-city",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/block/v1/block/item",
+            "template": {
+              "name": "K3 Price City",
+              "model": "k3-price-section-city"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "models": [
+    {
+      "id": "k3-price-section",
+      "fields": [
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "heading",
+          "label": "Heading"
+        },
+        {
+          "component": "richtext",
+          "valueType": "string",
+          "name": "description",
+          "label": "Description"
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "price",
+          "label": "Price"
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "currency",
+          "label": "Currency"
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "disclaimer",
+          "label": "Disclaimer"
+        },
+        {
+          "component": "richtext",
+          "valueType": "string",
+          "name": "toolTipText",
+          "label": "Local Tooltip Text"
+        },
+        {
+          "component": "text",
+          "valueType": "boolean",
+          "name": "isGlobal",
+          "label": "Is Global Pricing",
+          "value": "false"
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "globalPricePrefixLabel",
+          "label": "Global Price Prefix"
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "globalDefaultCity",
+          "label": "Default City"
+        },
+        {
+          "component": "reference",
+          "valueType": "string",
+          "name": "globalInfoIcon",
+          "label": "Global Info Icon",
+          "multi": false
+        },
+        {
+          "component": "richtext",
+          "valueType": "string",
+          "name": "globalInfoTooltipText",
+          "label": "Global Tooltip Text"
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "globalDisclaimerLine",
+          "label": "Global Disclaimer"
+        }
+      ]
+    },
+    {
+      "id": "k3-price-section-city",
+      "fields": [
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "city",
+          "label": "City"
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "price",
+          "label": "Price"
+        }
+      ]
+    }
+  ],
+  "filters": [
+    {
+      "id": "k3-price-section",
+      "components": [
+        "k3-price-section-city"
+      ]
+    }
+  ]
+}
