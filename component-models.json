@@ -401,6 +401,31 @@
     ]
   },
   {
+    "id": "k3-parallax-text",
+    "fields": [
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "text",
+        "label": "Text"
+      },
+      {
+        "component": "reference",
+        "valueType": "string",
+        "name": "bgImgDes",
+        "label": "Background Image - Desktop",
+        "multi": false
+      },
+      {
+        "component": "reference",
+        "valueType": "string",
+        "name": "bgImgMob",
+        "label": "Background Image - Mobile",
+        "multi": false
+      }
+    ]
+  },
+  {
     "id": "text-banner",
     "fields": [
       {
