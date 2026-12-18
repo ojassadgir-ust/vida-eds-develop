@@ -401,6 +401,55 @@
     ]
   },
   {
+    "id": "k3-video-tabs",
+    "fields": [
+      {
+        "component": "number",
+        "valueType": "number",
+        "name": "defaultActiveTab",
+        "label": "Default Active Tab",
+        "value": 0
+      }
+    ]
+  },
+  {
+    "id": "k3-video-tab",
+    "fields": [
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "title",
+        "label": "Tab Title"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "headline",
+        "label": "Headline"
+      },
+      {
+        "component": "richtext",
+        "valueType": "string",
+        "name": "description",
+        "label": "Description"
+      },
+      {
+        "component": "reference",
+        "valueType": "string",
+        "name": "videoUrlDes",
+        "label": "Desktop Video",
+        "multi": false
+      },
+      {
+        "component": "reference",
+        "valueType": "string",
+        "name": "videoUrlMob",
+        "label": "Mobile Video",
+        "multi": false
+      }
+    ]
+  },
+  {
     "id": "text-banner",
     "fields": [
       {
